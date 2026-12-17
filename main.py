@@ -1,16 +1,17 @@
 """A three-word production outage alert with a brief parenthetical reason, written for engineers reading it mid-incident."""
 import os
 
-ENTRY = "Everything is fine (third time we have sent this since Friday's deploy)"
+ENTRY = "Everything is fine (third time we've sent this since Friday's 'tiny, safe' deploy)"
 LIMIT = 140
 
 
 def self_check(text):
     assert text.strip(), "entry must not be blank"
     assert 1 <= len(text) <= LIMIT, f"{len(text)} chars, limit is {LIMIT}"
-    head = ENTRY.split("(", 1)[0].strip()
+    head, _, reason = ENTRY.partition("(")
     assert len(head.split()) == 3, head  # exactly three words before the parenthesis
-    assert ENTRY.endswith(")")
+    assert reason.endswith(")") and len(reason) > 10  # a real parenthetical reason
+    assert "deploy" in reason  # specific to production trouble, not generic
     return True
 
 
