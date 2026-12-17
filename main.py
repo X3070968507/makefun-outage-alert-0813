@@ -20,8 +20,10 @@ def self_check(text):
 def main():
     self_check(ENTRY)
     out = "/output/entry.txt" if os.path.isdir("/output") else "entry.txt"
-    with open(out, "w", encoding="utf-8") as f:
+    tmp = out + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
         f.write(ENTRY)
+    os.replace(tmp, out)  # atomic: readers never see a half-written entry
     print(ENTRY)
 
 
