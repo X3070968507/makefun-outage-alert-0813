@@ -12,6 +12,8 @@ def self_check(text):
     assert len(head.split()) == 3, head  # exactly three words before the parenthesis
     assert reason.endswith(")") and len(reason) > 10  # a real parenthetical reason
     assert "deploy" in reason  # specific to production trouble, not generic
+    assert ENTRY.count("(") == 1 and ENTRY.count(")") == 1  # one parenthetical only
+    assert "third time" in reason and "Friday" in reason  # repeat-alert joke stays anchored
     return True
 
 
